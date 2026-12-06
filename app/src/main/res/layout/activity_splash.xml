@@ -68,6 +68,34 @@
             android:text="@string/splash_source"
             android:textColor="?attr/textMuted"
             android:textSize="11sp" />
+
+        <com.unicorniosoftware.eltoquetasas.MetallicButton
+            android:id="@+id/enterButton"
+            android:layout_width="232dp"
+            android:layout_height="58dp"
+            android:layout_marginTop="42dp"
+            android:alpha="0"
+            android:clickable="true"
+            android:contentDescription="@string/splash_enter"
+            android:focusable="true"
+            android:fontFamily="@font/bebas_neue"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.16"
+            android:text="@string/splash_enter"
+            android:textColor="#071018"
+            android:textSize="20sp"
+            android:visibility="invisible" />
+
+        <TextView
+            android:id="@+id/enterHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:alpha="0"
+            android:text="@string/splash_enter_hint"
+            android:textColor="?attr/textMuted"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <TextView

@@ -22,7 +22,7 @@ data class RateEntry(
     val isCoin: Boolean
 )
 
-enum class RateSource { API, CACHE, BUNDLED }
+enum class RateSource { ONLINE, CACHE, BUNDLED }
 
 /**
  * Instantánea de tasas: valores actuales, variaciones y fecha de publicación.
@@ -104,7 +104,7 @@ object CurrencyCatalog {
             seen += code
         }
 
-        // Si la API incorpora nuevas monedas, se muestran al final sin romper la app.
+        // Si el servicio incorpora nuevas monedas, se muestran al final sin romper la app.
         snapshot.values.keys
             .filterNot { it in seen }
             .sorted()

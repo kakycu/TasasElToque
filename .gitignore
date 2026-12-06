@@ -16,6 +16,9 @@ Thumbs.db
 # Distribución local
 dist/
 
+# Firma de releases: la clave privada NO se sube al repositorio.
+.signing/
+
 # Claves. La keystore de depuración se conserva porque las releases de GitHub
 # se firman con ella para que las actualizaciones sean instalables encima.
 *.jks

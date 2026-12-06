@@ -7,8 +7,10 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -26,6 +28,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -50,6 +53,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var repository: RatesRepository
     private var snapshot: RatesSnapshot? = null
     private var loading = false
+    private var loadingDialog: Dialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeManager.apply(this)
@@ -57,6 +61,7 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         setContentView(R.layout.activity_main)
+        FontUtils.apply(findViewById(R.id.root))
         bindViews()
 
         repository = RatesRepository(this)
@@ -70,9 +75,14 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.version_label, BuildConfig.VERSION_NAME)
 
         // Se pinta de inmediato lo último guardado (o los datos incluidos) para
-        // que la pantalla nunca quede vacía mientras responde la API.
+        // que la pantalla nunca quede vacía mientras responde el servicio.
         showSnapshot(repository.cachedOrBundled())
-        loadRates(fromSwipe = false)
+        loadRates(fromSwipe = false, showLoader = false)
+    }
+
+    override fun onDestroy() {
+        dismissLoadingDialog()
+        super.onDestroy()
     }
 
     private fun bindViews() {
@@ -140,20 +150,28 @@ class MainActivity : AppCompatActivity() {
         closeBtn.setOnClickListener { moveTaskToBack(true) }
     }
 
-    private fun loadRates(fromSwipe: Boolean) {
+    private fun loadRates(fromSwipe: Boolean, showLoader: Boolean = true) {
         if (loading) {
             if (fromSwipe) swipe.isRefreshing = false
             return
         }
         loading = true
 
+        if (showLoader) showLoadingDialog()
         meta.setText(R.string.loading_meta)
         refreshTop.animate().rotationBy(360f).setDuration(600).start()
 
         lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
             val result = repository.refresh()
             loading = false
             swipe.isRefreshing = false
+
+            if (showLoader) {
+                val remaining = MIN_LOADING_MS - (SystemClock.elapsedRealtime() - startedAt)
+                if (remaining > 0) delay(remaining)
+                dismissLoadingDialog()
+            }
 
             result.onSuccess { fresh ->
                 showSnapshot(fresh)
@@ -162,13 +180,53 @@ class MainActivity : AppCompatActivity() {
                 showSnapshot(fallback)
 
                 val message = when {
-                    error is ElToqueApi.ApiException && error.statusCode == 401 ->
+                    error is ElToqueClient.ElToqueException && error.statusCode == 401 ->
                         getString(R.string.auth_error)
+                    error is java.io.IOException -> getString(R.string.network_error)
                     else -> getString(R.string.offline_rates)
                 }
                 Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
             }
         }
+    }
+
+    private fun showLoadingDialog() {
+        if (loadingDialog?.isShowing == true) return
+
+        val view = layoutInflater.inflate(R.layout.dialog_loading, null)
+        FontUtils.apply(view)
+
+        val dialog = Dialog(this)
+        dialog.setContentView(view)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.window?.setDimAmount(0.66f)
+        dialog.setCancelable(false)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.show()
+
+        val width = (resources.displayMetrics.widthPixels - dp(56))
+            .coerceAtMost(dp(340))
+            .coerceAtLeast(dp(260))
+        dialog.window?.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT)
+
+        view.alpha = 0f
+        view.scaleX = 0.9f
+        view.scaleY = 0.9f
+        view.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(240)
+            .setInterpolator(DecelerateInterpolator())
+            .start()
+
+        loadingDialog = dialog
+    }
+
+    private fun dismissLoadingDialog() {
+        val dialog = loadingDialog ?: return
+        loadingDialog = null
+        if (dialog.isShowing) dialog.dismiss()
     }
 
     private fun showSnapshot(snapshot: RatesSnapshot) {
@@ -207,7 +265,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         sourceName.text = when (snapshot.source) {
-            RateSource.API -> getString(R.string.source_name)
+            RateSource.ONLINE -> getString(R.string.source_name)
             RateSource.CACHE -> getString(R.string.source_cache)
             RateSource.BUNDLED -> getString(R.string.source_bundled)
         }
@@ -221,7 +279,7 @@ class MainActivity : AppCompatActivity() {
 
         when {
             entries.isEmpty() -> showStatus(R.string.status_error)
-            snapshot.source == RateSource.API -> hideStatus()
+            snapshot.source == RateSource.ONLINE -> hideStatus()
             snapshot.source == RateSource.CACHE -> showStatus(R.string.status_cached)
             else -> showStatus(R.string.status_bundled)
         }
@@ -316,6 +374,7 @@ class MainActivity : AppCompatActivity() {
             container.addView(item)
         }
 
+        FontUtils.apply(sheet)
         dialog.show()
     }
 
@@ -349,6 +408,7 @@ class MainActivity : AppCompatActivity() {
         view.findViewById<TextView>(R.id.infoTitle).setText(title)
         view.findViewById<TextView>(R.id.infoBody).text = body
         view.findViewById<TextView>(R.id.infoIcon).text = icon
+        FontUtils.apply(view)
 
         val dialog = Dialog(this)
         dialog.setContentView(view)
@@ -442,6 +502,7 @@ class MainActivity : AppCompatActivity() {
         view.findViewById<TextView>(R.id.downloadTitle).setText(R.string.update_available_title)
         view.findViewById<TextView>(R.id.downloadMessage).text =
             getString(R.string.update_downloading, info.version)
+        FontUtils.apply(view)
         progressBar.isIndeterminate = true
         percent.text = ""
 
@@ -502,4 +563,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).roundToInt()
+
+    companion object {
+        private const val MIN_LOADING_MS = 900L
+    }
 }

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "url": "https://github.com/kakycu/TasasElToque/releases/latest/download/TasasElToque.apk",
   "page": "https://github.com/kakycu/TasasElToque/releases/latest",
-  "notes": "Versión inicial de Tasas elTOQUE."
+  "notes": "Splash más largo con botón ENTRAR metálico, diálogo animado al actualizar, iconos corregidos y reintento de conexión."
 }

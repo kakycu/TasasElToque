@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Tasas elTOQUE</string>
-    <string name="app_title">Tasas de cambio actuales</string>
+    <string name="app_title">Tasas de cambio</string>
     <string name="app_subtitle">Mercado informal de divisas en Cuba</string>
     <string name="source_label">Fuente:</string>
     <string name="source_name">elTOQUE</string>
@@ -14,11 +14,15 @@
     <string name="loading">Cargando tasas...</string>
     <string name="loading_meta">Consultando tasas...</string>
     <string name="error_rates">No se pudieron obtener las tasas en este momento.</string>
-    <string name="offline_rates">No se pudieron actualizar las tasas. Se muestran las últimas cargadas.</string>
+    <string name="offline_rates">No se pudieron actualizar las tasas. Revisa tu conexión o activa una VPN si tu red bloquea elTOQUE.</string>
     <string name="currency_header">Moneda</string>
     <string name="rate_header">Tasa (CUP)</string>
     <string name="splash_subtitle">Mercado informal de divisas en Cuba</string>
     <string name="splash_source">Fuente: elTOQUE</string>
+    <string name="splash_enter">ENTRAR</string>
+    <string name="splash_enter_hint">Toca para continuar</string>
+    <string name="loading_dialog_title">Actualizando listado de tasas…</string>
+    <string name="loading_dialog_subtitle">Conectando con elTOQUE</string>
     <string name="about">Acerca de</string>
     <string name="help">Ayuda</string>
     <string name="update_apk">Actualizar APK</string>
@@ -57,19 +61,19 @@
     <string name="update_download_error">No se pudo descargar la actualización. Revisa tu conexión e inténtalo de nuevo.</string>
     <string name="update_install_error">No se pudo abrir el instalador de Android. Permite la instalación de apps desconocidas para Tasas elTOQUE e inténtalo de nuevo.</string>
     <string name="status_cached">Mostrando las últimas tasas guardadas. Pulsa Actualizar para reintentar.</string>
-    <string name="status_bundled">Sin conexión con la API. Mostrando tasas de referencia incluidas en la app.</string>
+    <string name="status_bundled">Sin conexión. Mostrando tasas de referencia incluidas en la app.</string>
     <string name="status_error">No se pudieron obtener las tasas de elTOQUE.</string>
     <string name="meta_updated">Actualizado: %1$s</string>
     <string name="meta_source">Fuente: %1$s</string>
     <string name="source_cache">elTOQUE · caché</string>
     <string name="source_bundled">elTOQUE · datos incluidos</string>
-    <string name="footer_note">Los valores son de referencia y provienen de la API oficial de elTOQUE. No son tasas oficiales del Banco Central de Cuba.</string>
+    <string name="footer_note">Los valores son de referencia y provienen de elTOQUE. No son tasas oficiales del Banco Central de Cuba.</string>
     <string name="version_label">Versión %1$s</string>
     <string name="accept">Aceptar</string>
     <string name="understood">Entendido</string>
-    <string name="auth_error">La API de elTOQUE rechazó la solicitud. Verifica el token configurado.</string>
-    <string name="network_error">No se pudo conectar con la API de elTOQUE. Revisa tu conexión a Internet.</string>
-    <string name="no_data">La API de elTOQUE no devolvió tasas.</string>
+    <string name="auth_error">No se pudo autenticar con elTOQUE. Verifica la credencial configurada.</string>
+    <string name="network_error">No se pudo conectar con elTOQUE. Revisa tu conexión o activa una VPN si tu red bloquea el servicio.</string>
+    <string name="no_data">elTOQUE no devolvió tasas.</string>
     <string name="rate_value">%1$s CUP</string>
     <string name="rates_ready">Tasas actualizadas correctamente.</string>
 
@@ -87,8 +91,8 @@
     <string name="currency_trx">TRON</string>
     <string name="currency_other">Otra moneda</string>
 
-    <string name="about_body">Tasas elTOQUE %1$s\n\nAplicación para consultar las tasas del mercado informal de divisas en Cuba publicadas por elTOQUE.\n\nLos datos se obtienen directamente de la API oficial de elTOQUE mediante el token incluido en la aplicación. No se usan servidores intermediarios ni enlaces de terceros.\n\nEsta aplicación no está afiliada a elTOQUE. Los valores son de referencia y pueden variar respecto al precio final de compraventa.\n\nDesarrollada por UnicornioSoftware.</string>
-    <string name="help_body">• Las tasas se muestran en CUP (peso cubano).\n\n• ▲ en rojo: la tasa subió respecto al día anterior.\n\n• ▼ en verde: la tasa bajó respecto al día anterior.\n\n• • en gris: no hubo cambios.\n\n• Desliza hacia abajo o pulsa Actualizar para consultar de nuevo la API de elTOQUE.\n\n• Si no hay conexión, la app muestra las últimas tasas guardadas y lo indica con un aviso.\n\n• Puedes cambiar entre los temas Oscuro, Claro y Azul desde el menú.</string>
+    <string name="about_body">Tasas elTOQUE %1$s\n\nAplicación para consultar las tasas del mercado informal de divisas en Cuba publicadas por elTOQUE.\n\nLos datos se obtienen directamente de elTOQUE mediante la credencial incluida en la aplicación. No se usan servidores intermediarios ni enlaces de terceros.\n\nEsta aplicación no está afiliada a elTOQUE. Los valores son de referencia y pueden variar respecto al precio final de compraventa.\n\nDesarrollada por UnicornioSoftware.</string>
+    <string name="help_body">• Las tasas se muestran en CUP (peso cubano).\n\n• ▲ en rojo: la tasa subió respecto al día anterior.\n\n• ▼ en verde: la tasa bajó respecto al día anterior.\n\n• • en gris: no hubo cambios.\n\n• Desliza hacia abajo o pulsa Actualizar para consultar de nuevo las tasas de elTOQUE.\n\n• Si no hay conexión, la app muestra las últimas tasas guardadas y lo indica con un aviso.\n\n• Puedes cambiar entre los temas Oscuro, Claro y Azul desde el menú.</string>
     <string name="info_body">Consulta aquí las tasas de cambio de las principales monedas que se intercambian en el mercado informal de divisas en Cuba. Estos valores se calculan en tiempo real y parten de ofertas de compra y venta que monitorea elTOQUE en grupos de redes sociales; sirven como una referencia clave para entender el valor real del dinero en la economía cubana.</string>
 
     <!-- Iconos Font Awesome (códigos de la fuente incluida) -->

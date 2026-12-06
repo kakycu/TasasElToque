@@ -20,9 +20,24 @@ val localProperties = Properties().apply {
 }
 val eltoqueToken = (
     localProperties.getProperty("eltoque.token")
-        ?: System.getenv("ELTOQUE_API_TOKEN")
+        ?: System.getenv("ELTOQUE_TOKEN")
         ?: ""
     ).trim()
+
+val releaseStorePath = System.getenv("RELEASE_STORE_FILE")
+    ?: localProperties.getProperty("release.storeFile")
+val releaseStorePassword = System.getenv("RELEASE_STORE_PASSWORD")
+    ?: localProperties.getProperty("release.storePassword")
+val releaseKeyAlias = System.getenv("RELEASE_KEY_ALIAS")
+    ?: localProperties.getProperty("release.keyAlias")
+val releaseKeyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+    ?: localProperties.getProperty("release.keyPassword")
+
+val hasReleaseSigning = !releaseStorePath.isNullOrBlank() &&
+    !releaseStorePassword.isNullOrBlank() &&
+    !releaseKeyAlias.isNullOrBlank() &&
+    !releaseKeyPassword.isNullOrBlank() &&
+    file(releaseStorePath).exists()
 
 android {
     namespace = "com.unicorniosoftware.eltoquetasas"
@@ -38,7 +53,7 @@ android {
         val escapedToken = eltoqueToken
             .replace("\\", "\\\\")
             .replace("\"", "\\\"")
-        buildConfigField("String", "ELTOQUE_API_TOKEN", "\"$escapedToken\"")
+        buildConfigField("String", "ELTOQUE_TOKEN", "\"$escapedToken\"")
     }
 
     signingConfigs {
@@ -47,6 +62,14 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
 
@@ -64,7 +87,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

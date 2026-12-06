@@ -1,6 +1,6 @@
 # Tasas elTOQUE
 
-Aplicación Android para consultar las tasas del mercado informal de divisas en Cuba usando la **API oficial de elTOQUE**.
+Aplicación Android para consultar las tasas del mercado informal de divisas en Cuba con los datos de elTOQUE.
 
 [![Release](https://img.shields.io/github/v/release/kakycu/TasasElToque?label=release)](https://github.com/kakycu/TasasElToque/releases/latest)
 [![Android CI](https://github.com/kakycu/TasasElToque/actions/workflows/android.yml/badge.svg)](https://github.com/kakycu/TasasElToque/actions/workflows/android.yml)
@@ -11,7 +11,7 @@ Aplicación Android para consultar las tasas del mercado informal de divisas en 
 
 **Tasas elTOQUE** replica el modal de tasas de elTOQUE en una app nativa de Android. Muestra el valor en CUP de las monedas del mercado informal, la variación frente al día anterior y la fecha/hora de publicación.
 
-La app consulta directamente `https://tasas.eltoque.com/v1/trmi` con el token de elTOQUE configurado en tiempo de compilación. No usa servidores intermediarios, scrapers ni enlaces de terceros.
+La app obtiene los datos directamente de elTOQUE con la credencial configurada en tiempo de compilación. No usa servidores intermediarios ni enlaces de terceros.
 
 ## Características
 
@@ -23,39 +23,40 @@ La app consulta directamente `https://tasas.eltoque.com/v1/trmi` con el token de
 - Actualización de tasas deslizando hacia abajo o desde el menú.
 - Caché local de la última consulta y datos de referencia incluidos para abrir sin conexión.
 - **Actualizaciones desde GitHub Releases**: comprueba la última versión publicada, descarga el APK dentro de la app y abre el instalador de Android.
-- Compatible con Android 7.0 (API 24) en adelante.
+- Todas las versiones se firman con la misma clave para que las actualizaciones se instalen encima sin errores.
+- Compatible con Android 7.0 en adelante.
 
-## Fuente de datos
+## Datos
 
 | Dato | Valor |
 |---|---|
-| Endpoint | `https://tasas.eltoque.com/v1/trmi` |
-| Autenticación | `Authorization: Bearer <token>` |
+| Dirección de datos | `https://tasas.eltoque.com/v1/trmi` |
+| Credencial | `Authorization: Bearer <credencial>` |
 | Monedas del TRMI | `USD`, `EUR` (`ECU`), `MLC`, `USDT_TRC20`, `BTC`, `BNB`, `TRX` |
 | Variaciones | Consulta del día anterior con `date_from` / `date_to` |
 | Caché de variaciones | 6 horas |
 
-> El catálogo visual también contempla `CAD`, `MXN`, `ZELLE` y `CLA`. Si la API llegara a devolver esas claves, la app las mostrará automáticamente; el TRMI actual solo devuelve las siete monedas indicadas arriba.
+> El catálogo visual también contempla `CAD`, `MXN`, `ZELLE` y `CLA`. Si el servicio llegara a devolver esas claves, la app las mostrará automáticamente; el TRMI actual solo devuelve las siete monedas indicadas arriba.
 
-### Token de elTOQUE
+### Credencial de elTOQUE
 
-El token **no se guarda en el repositorio**. Se inyecta en el APK al compilar desde una de estas fuentes:
+La credencial **no se guarda en el repositorio**. Se inyecta en el APK al compilar desde una de estas fuentes:
 
 1. `local.properties` (recomendado para desarrollo local):
 
    ```properties
-   eltoque.token=TU_TOKEN_DE_ELTOQUE
+   eltoque.token=TU_CREDENCIAL_DE_ELTOQUE
    ```
 
 2. Variable de entorno:
 
    ```powershell
-   $env:ELTOQUE_API_TOKEN = "TU_TOKEN_DE_ELTOQUE"
+   $env:ELTOQUE_TOKEN = "TU_CREDENCIAL_DE_ELTOQUE"
    ```
 
-3. GitHub Actions: secreto `ELTOQUE_API_TOKEN` del repositorio.
+3. GitHub Actions: secreto `ELTOQUE_TOKEN` del repositorio.
 
-El APK final sí contiene el token para poder consultar la API sin pedir credenciales al usuario. Si el token se filtra, rótalo en el panel de elTOQUE y actualiza `local.properties` y el secreto de GitHub.
+El APK final sí contiene la credencial para poder consultar los datos sin pedirle nada al usuario. Si se filtra, rótala en el panel de elTOQUE y actualiza `local.properties` y el secreto de GitHub.
 
 ## Instalación
 
@@ -64,25 +65,34 @@ El APK final sí contiene el token para poder consultar la API sin pedir credenc
 3. Permite la instalación de apps de origen desconocido para el navegador o el gestor de archivos.
 4. Instala y abre la app.
 
-Las versiones se firman con la misma clave incluida en el repositorio (`app/debug.keystore`), de modo que las actualizaciones se instalan encima de la versión anterior sin desinstalarla. Para publicar en Google Play se debe configurar una clave de producción.
-
 ## Actualizaciones desde GitHub
 
 Desde el menú **Actualizar APK**:
 
-1. La app consulta `https://api.github.com/repos/kakycu/TasasElToque/releases/latest`.
-2. Compara la etiqueta de la release (`v1.2.3`) con `BuildConfig.VERSION_NAME`.
+1. La app consulta la última release publicada en GitHub.
+2. Compara la etiqueta (`v1.2.3`) con `BuildConfig.VERSION_NAME`.
 3. Si hay una versión más reciente, muestra las notas y ofrece **Descargar**.
 4. El APK se descarga en la caché privada de la app con barra de progreso.
 5. Al terminar, se abre el instalador del sistema.
 
-Si la API de GitHub no responde o limita las peticiones, se usa como respaldo:
+Si GitHub no responde o limita las peticiones, se usa como respaldo:
 
 ```text
 https://raw.githubusercontent.com/kakycu/TasasElToque/main/version.json
 ```
 
 El archivo `version.json` se actualiza con cada release y apunta siempre al último APK publicado.
+
+## Firma de la APK
+
+Todas las releases se firman con la **misma clave de producción**. Esto es obligatorio para que Android permita instalar una actualización sobre la versión existente sin el error «firma de la app no coincide».
+
+- La clave se guarda en `.signing/tasas-eltoque-release.keystore` (carpeta ignorada por Git).
+- Las contraseñas y el alias están en `.signing/credenciales.txt` (también ignorado).
+- GitHub Actions recibe la clave y las contraseñas mediante los secretos `RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS` y `RELEASE_KEY_PASSWORD`.
+- **No regeneres la clave ni cambies las contraseñas.** Si se pierde, las instalaciones existentes tendrán que desinstalar la app antes de instalar una versión nueva.
+
+Guarda una copia de seguridad de la carpeta `.signing/` fuera del equipo. Los secretos de GitHub también conservan una copia de la clave para las compilaciones automáticas.
 
 ## Compilar
 
@@ -99,11 +109,15 @@ git clone https://github.com/kakycu/TasasElToque.git
 cd TasasElToque
 ```
 
-Crea `local.properties` con la ruta del SDK y el token:
+Crea `local.properties` con la ruta del SDK, la credencial y la firma:
 
 ```properties
 sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
-eltoque.token=TU_TOKEN_DE_ELTOQUE
+eltoque.token=TU_CREDENCIAL_DE_ELTOQUE
+release.storeFile=C:/ruta/a/.signing/tasas-eltoque-release.keystore
+release.storePassword=TU_CONTRASENA
+release.keyAlias=tasaseltoque
+release.keyPassword=TU_CONTRASENA
 ```
 
 Compila el APK de depuración:
@@ -118,11 +132,13 @@ El APK queda en:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Para generar una versión release firmada con la clave incluida:
+Para generar una versión release firmada con la clave de producción:
 
 ```powershell
 .\gradlew.bat assembleRelease
 ```
+
+> Los APK de depuración usan otra clave. No los instales encima de una release: Android los rechazará por firma distinta. Para probar actualizaciones, usa siempre `assembleRelease`.
 
 ## Control de versiones y releases
 
@@ -132,7 +148,7 @@ El proyecto usa [Versionado Semántico](https://semver.org/lang/es/): `MAYOR.MEN
 - `MENOR`: nuevas funciones compatibles.
 - `PARCHE`: correcciones y ajustes.
 
-Cada release se publica con una etiqueta `vX.Y.Z`. El flujo de GitHub Actions compila el APK, lo renombra a `TasasElToque.apk` y lo adjunta a la release.
+Cada release se publica con una etiqueta `vX.Y.Z`. El flujo de GitHub Actions compila el APK, verifica la firma, lo renombra a `TasasElToque.apk` y lo adjunta a la release.
 
 ### Publicar una nueva versión
 
@@ -160,12 +176,15 @@ TasasElToque/
 │  │  ├─ java/com/unicorniosoftware/eltoquetasas/
 │  │  │  ├─ MainActivity.kt
 │  │  │  ├─ SplashActivity.kt
-│  │  │  ├─ ElToqueApi.kt
+│  │  │  ├─ ElToqueClient.kt
 │  │  │  ├─ RatesRepository.kt
 │  │  │  ├─ RateModels.kt
 │  │  │  ├─ UpdateChecker.kt
 │  │  │  ├─ UpdateDownloader.kt
-│  │  │  └─ ThemeManager.kt
+│  │  │  ├─ ThemeManager.kt
+│  │  │  ├─ FontUtils.kt
+│  │  │  ├─ MetallicButton.kt
+│  │  │  └─ PulseDotsView.kt
 │  │  ├─ res/                 # Layouts, temas, fuentes, banderas e iconos
 │  │  └─ assets/rates.json    # Datos de referencia sin conexión
 │  └─ build.gradle.kts
@@ -178,7 +197,7 @@ TasasElToque/
 
 ## Aviso legal
 
-Esta aplicación no está afiliada a elTOQUE. Los valores son de referencia, provienen de la API oficial de elTOQUE y pueden variar respecto al precio final de compraventa. No son tasas oficiales del Banco Central de Cuba.
+Esta aplicación no está afiliada a elTOQUE. Los valores son de referencia, provienen de elTOQUE y pueden variar respecto al precio final de compraventa. No son tasas oficiales del Banco Central de Cuba.
 
 ## Créditos
 

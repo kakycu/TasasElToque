@@ -36,7 +36,7 @@ jobs:
 
       - name: Build debug APK
         env:
-          ELTOQUE_API_TOKEN: ${{ secrets.ELTOQUE_API_TOKEN }}
+          ELTOQUE_TOKEN: ${{ secrets.ELTOQUE_TOKEN }}
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload debug APK
@@ -55,10 +55,31 @@ jobs:
           echo "name=$VERSION" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
+      - name: Prepare release signing key
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -e
+          for name in RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "Falta el secreto $name en el repositorio." >&2
+              exit 1
+            fi
+          done
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
       - name: Build release APK
         if: startsWith(github.ref, 'refs/tags/v')
         env:
-          ELTOQUE_API_TOKEN: ${{ secrets.ELTOQUE_API_TOKEN }}
+          ELTOQUE_TOKEN: ${{ secrets.ELTOQUE_TOKEN }}
+          RELEASE_STORE_FILE: ${{ runner.temp }}/release.keystore
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           ./gradlew assembleRelease --no-daemon \
             -PversionName="${{ steps.version.outputs.name }}" \
@@ -69,6 +90,7 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/TasasElToque.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs dist/TasasElToque.apk
 
       - name: Publish GitHub release
         if: startsWith(github.ref, 'refs/tags/v')

@@ -16,17 +16,17 @@ data class UpdateInfo(
 /**
  * Comprueba si hay una versión más reciente publicada en GitHub.
  *
- * Fuente principal: API de GitHub Releases del repositorio. Así la app conoce
- * la etiqueta (tag) de la última versión y el enlace directo al APK adjunto.
- * Fuente de respaldo: version.json en la rama main, por si la API de GitHub
- * limita las peticiones o no está disponible.
+ * Fuente principal: la última release del repositorio. Así la app conoce la
+ * etiqueta (tag) de la última versión y el enlace directo al APK adjunto.
+ * Fuente de respaldo: version.json en la rama main, por si GitHub no responde
+ * o limita las peticiones.
  */
 object UpdateChecker {
 
     private const val OWNER = "kakycu"
     private const val REPO = "TasasElToque"
 
-    private const val LATEST_RELEASE_API =
+    private const val LATEST_RELEASE_URL =
         "https://api.github.com/repos/$OWNER/$REPO/releases/latest"
 
     private const val VERSION_MANIFEST =
@@ -37,7 +37,7 @@ object UpdateChecker {
     }
 
     private fun fetchLatestRelease(): UpdateInfo? = runCatching {
-        val json = getJson(LATEST_RELEASE_API) ?: return@runCatching null
+        val json = getJson(LATEST_RELEASE_URL) ?: return@runCatching null
 
         val version = json.optString("tag_name")
             .trim()
@@ -93,7 +93,6 @@ object UpdateChecker {
             connectTimeout = 10_000
             readTimeout = 15_000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
             setRequestProperty("User-Agent", "TasasElToque/1.0 (Android)")
         }
 
