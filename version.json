@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "url": "https://github.com/kakycu/TasasElToque/releases/latest/download/TasasElToque.apk",
   "page": "https://github.com/kakycu/TasasElToque/releases/latest",
-  "notes": "Nuevo icono de la aplicación."
+  "notes": "Icono con fondo blanco y ocupando todo el espacio. Opciones del menú desarrolladas."
 }
