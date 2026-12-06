@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.EltoqueTasas.Base" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/dark_screen_start</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="colorPrimary">@color/dark_accent</item>
+        <item name="colorPrimaryVariant">@color/dark_accent</item>
+        <item name="colorSecondary">@color/dark_accent</item>
+        <item name="colorAccent">@color/dark_accent</item>
+        <item name="colorSurface">@color/dark_card_start</item>
+        <item name="colorOnSurface">@color/dark_text_primary</item>
+        <item name="colorControlHighlight">@color/dark_ripple</item>
+        <item name="android:textColorPrimary">@color/dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/dark_text_secondary</item>
+        <item name="android:fontFamily">@font/exo2_regular</item>
+        <item name="fontFamily">@font/exo2_regular</item>
+
+        <item name="screenGradientStart">@color/dark_screen_start</item>
+        <item name="screenGradientEnd">@color/dark_screen_end</item>
+        <item name="cardGradientStart">@color/dark_card_start</item>
+        <item name="cardGradientEnd">@color/dark_card_end</item>
+        <item name="cardStroke">@color/dark_card_stroke</item>
+        <item name="textPrimary">@color/dark_text_primary</item>
+        <item name="textSecondary">@color/dark_text_secondary</item>
+        <item name="textMuted">@color/dark_text_muted</item>
+        <item name="accent">@color/dark_accent</item>
+        <item name="accentText">@color/dark_accent_text</item>
+        <item name="accentSoft">@color/dark_accent_soft</item>
+        <item name="accentBorder">@color/dark_accent_border</item>
+        <item name="dividerColor">@color/dark_divider</item>
+        <item name="buttonBg">@color/dark_button_bg</item>
+        <item name="buttonStroke">@color/dark_button_stroke</item>
+        <item name="iconButtonBg">@color/dark_icon_button_bg</item>
+        <item name="iconButtonStroke">@color/dark_icon_button_stroke</item>
+        <item name="primaryButtonBg">@color/dark_primary_button_bg</item>
+        <item name="primaryButtonStroke">@color/dark_primary_button_stroke</item>
+        <item name="closeButtonBg">@color/dark_close_bg</item>
+        <item name="closeButtonStroke">@color/dark_close_stroke</item>
+        <item name="upColor">@color/dark_up</item>
+        <item name="downColor">@color/dark_down</item>
+        <item name="flatColor">@color/dark_flat</item>
+        <item name="warningColor">@color/dark_warning</item>
+        <item name="overlayColor">@color/dark_overlay</item>
+
+        <item name="screenBackground">@drawable/bg_screen</item>
+        <item name="ratesCardBackground">@drawable/bg_rates_card</item>
+        <item name="iconButtonBackground">@drawable/bg_icon_btn</item>
+        <item name="iconButtonPrimaryBackground">@drawable/bg_icon_btn_primary</item>
+        <item name="headerIconBackground">@drawable/bg_header_icon</item>
+        <item name="infoButtonBackground">@drawable/bg_info_btn</item>
+        <item name="closeButtonBackground">@drawable/bg_close_btn</item>
+        <item name="btnSecondaryBackground">@drawable/bg_btn_secondary</item>
+        <item name="btnPrimaryBackground">@drawable/bg_btn_primary</item>
+    </style>
+
+    <style name="Theme.EltoqueTasas.Dark" parent="Theme.EltoqueTasas.Base" />
+
+    <style name="Theme.EltoqueTasas.Blue" parent="Theme.EltoqueTasas.Base">
+        <item name="android:windowBackground">@color/blue_screen_start</item>
+        <item name="colorPrimary">@color/blue_accent</item>
+        <item name="colorPrimaryVariant">@color/blue_accent</item>
+        <item name="colorSecondary">@color/blue_accent</item>
+        <item name="colorAccent">@color/blue_accent</item>
+        <item name="colorSurface">@color/blue_card_start</item>
+        <item name="colorOnSurface">@color/blue_text_primary</item>
+        <item name="colorControlHighlight">@color/blue_ripple</item>
+        <item name="android:textColorPrimary">@color/blue_text_primary</item>
+        <item name="android:textColorSecondary">@color/blue_text_secondary</item>
+
+        <item name="screenGradientStart">@color/blue_screen_start</item>
+        <item name="screenGradientEnd">@color/blue_screen_end</item>
+        <item name="cardGradientStart">@color/blue_card_start</item>
+        <item name="cardGradientEnd">@color/blue_card_end</item>
+        <item name="cardStroke">@color/blue_card_stroke</item>
+        <item name="textPrimary">@color/blue_text_primary</item>
+        <item name="textSecondary">@color/blue_text_secondary</item>
+        <item name="textMuted">@color/blue_text_muted</item>
+        <item name="accent">@color/blue_accent</item>
+        <item name="accentText">@color/blue_accent_text</item>
+        <item name="accentSoft">@color/blue_accent_soft</item>
+        <item name="accentBorder">@color/blue_accent_border</item>
+        <item name="dividerColor">@color/blue_divider</item>
+        <item name="buttonBg">@color/blue_button_bg</item>
+        <item name="buttonStroke">@color/blue_button_stroke</item>
+        <item name="iconButtonBg">@color/blue_icon_button_bg</item>
+        <item name="iconButtonStroke">@color/blue_icon_button_stroke</item>
+        <item name="primaryButtonBg">@color/blue_primary_button_bg</item>
+        <item name="primaryButtonStroke">@color/blue_primary_button_stroke</item>
+        <item name="closeButtonBg">@color/blue_close_bg</item>
+        <item name="closeButtonStroke">@color/blue_close_stroke</item>
+        <item name="upColor">@color/blue_up</item>
+        <item name="downColor">@color/blue_down</item>
+        <item name="flatColor">@color/blue_flat</item>
+        <item name="warningColor">@color/blue_warning</item>
+        <item name="overlayColor">@color/blue_overlay</item>
+    </style>
+
+    <style name="Theme.EltoqueTasas.Light" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/light_screen_start</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="colorPrimary">@color/light_accent</item>
+        <item name="colorPrimaryVariant">@color/light_accent</item>
+        <item name="colorSecondary">@color/light_accent</item>
+        <item name="colorAccent">@color/light_accent</item>
+        <item name="colorSurface">@color/light_card_start</item>
+        <item name="colorOnSurface">@color/light_text_primary</item>
+        <item name="colorControlHighlight">@color/light_ripple</item>
+        <item name="android:textColorPrimary">@color/light_text_primary</item>
+        <item name="android:textColorSecondary">@color/light_text_secondary</item>
+        <item name="android:fontFamily">@font/exo2_regular</item>
+        <item name="fontFamily">@font/exo2_regular</item>
+
+        <item name="screenGradientStart">@color/light_screen_start</item>
+        <item name="screenGradientEnd">@color/light_screen_end</item>
+        <item name="cardGradientStart">@color/light_card_start</item>
+        <item name="cardGradientEnd">@color/light_card_end</item>
+        <item name="cardStroke">@color/light_card_stroke</item>
+        <item name="textPrimary">@color/light_text_primary</item>
+        <item name="textSecondary">@color/light_text_secondary</item>
+        <item name="textMuted">@color/light_text_muted</item>
+        <item name="accent">@color/light_accent</item>
+        <item name="accentText">@color/light_accent_text</item>
+        <item name="accentSoft">@color/light_accent_soft</item>
+        <item name="accentBorder">@color/light_accent_border</item>
+        <item name="dividerColor">@color/light_divider</item>
+        <item name="buttonBg">@color/light_button_bg</item>
+        <item name="buttonStroke">@color/light_button_stroke</item>
+        <item name="iconButtonBg">@color/light_icon_button_bg</item>
+        <item name="iconButtonStroke">@color/light_icon_button_stroke</item>
+        <item name="primaryButtonBg">@color/light_primary_button_bg</item>
+        <item name="primaryButtonStroke">@color/light_primary_button_stroke</item>
+        <item name="closeButtonBg">@color/light_close_bg</item>
+        <item name="closeButtonStroke">@color/light_close_stroke</item>
+        <item name="upColor">@color/light_up</item>
+        <item name="downColor">@color/light_down</item>
+        <item name="flatColor">@color/light_flat</item>
+        <item name="warningColor">@color/light_warning</item>
+        <item name="overlayColor">@color/light_overlay</item>
+
+        <item name="screenBackground">@drawable/bg_screen</item>
+        <item name="ratesCardBackground">@drawable/bg_rates_card</item>
+        <item name="iconButtonBackground">@drawable/bg_icon_btn</item>
+        <item name="iconButtonPrimaryBackground">@drawable/bg_icon_btn_primary</item>
+        <item name="headerIconBackground">@drawable/bg_header_icon</item>
+        <item name="infoButtonBackground">@drawable/bg_info_btn</item>
+        <item name="closeButtonBackground">@drawable/bg_close_btn</item>
+        <item name="btnSecondaryBackground">@drawable/bg_btn_secondary</item>
+        <item name="btnPrimaryBackground">@drawable/bg_btn_primary</item>
+    </style>
+
+    <style name="Theme.EltoqueTasas.Splash" parent="Theme.EltoqueTasas.Base">
+        <item name="android:windowBackground">@color/dark_screen_start</item>
+    </style>
+
+</resources>

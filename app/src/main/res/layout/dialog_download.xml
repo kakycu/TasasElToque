@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/ratesCardBackground"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/downloadTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/bebas_neue"
+        android:letterSpacing="0.03"
+        android:text="@string/update_available_title"
+        android:textColor="?attr/textPrimary"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/downloadMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:lineSpacingExtra="3dp"
+        android:textColor="?attr/textSecondary"
+        android:textSize="13sp" />
+
+    <ProgressBar
+        android:id="@+id/downloadProgress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="18dp"
+        android:indeterminate="true"
+        android:indeterminateTint="?attr/accent"
+        android:max="100"
+        android:progressTint="?attr/accent"
+        android:progressBackgroundTint="?attr/accentSoft" />
+
+    <TextView
+        android:id="@+id/downloadPercent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="end"
+        android:textColor="?attr/textMuted"
+        android:textSize="11sp" />
+</LinearLayout>

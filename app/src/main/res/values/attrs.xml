@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores de tema -->
+    <attr name="screenGradientStart" format="color" />
+    <attr name="screenGradientEnd" format="color" />
+    <attr name="cardGradientStart" format="color" />
+    <attr name="cardGradientEnd" format="color" />
+    <attr name="cardStroke" format="color" />
+    <attr name="textPrimary" format="color" />
+    <attr name="textSecondary" format="color" />
+    <attr name="textMuted" format="color" />
+    <attr name="accent" format="color" />
+    <attr name="accentText" format="color" />
+    <attr name="accentSoft" format="color" />
+    <attr name="accentBorder" format="color" />
+    <attr name="dividerColor" format="color" />
+    <attr name="buttonBg" format="color" />
+    <attr name="buttonStroke" format="color" />
+    <attr name="iconButtonBg" format="color" />
+    <attr name="iconButtonStroke" format="color" />
+    <attr name="primaryButtonBg" format="color" />
+    <attr name="primaryButtonStroke" format="color" />
+    <attr name="closeButtonBg" format="color" />
+    <attr name="closeButtonStroke" format="color" />
+    <attr name="upColor" format="color" />
+    <attr name="downColor" format="color" />
+    <attr name="flatColor" format="color" />
+    <attr name="warningColor" format="color" />
+    <attr name="overlayColor" format="color" />
+
+    <!-- Drawables de tema -->
+    <attr name="screenBackground" format="reference" />
+    <attr name="ratesCardBackground" format="reference" />
+    <attr name="iconButtonBackground" format="reference" />
+    <attr name="iconButtonPrimaryBackground" format="reference" />
+    <attr name="headerIconBackground" format="reference" />
+    <attr name="infoButtonBackground" format="reference" />
+    <attr name="closeButtonBackground" format="reference" />
+    <attr name="btnSecondaryBackground" format="reference" />
+    <attr name="btnPrimaryBackground" format="reference" />
+</resources>

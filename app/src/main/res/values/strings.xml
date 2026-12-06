@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tasas elTOQUE</string>
+    <string name="app_title">Tasas de cambio actuales</string>
+    <string name="app_subtitle">Mercado informal de divisas en Cuba</string>
+    <string name="source_label">Fuente:</string>
+    <string name="source_name">elTOQUE</string>
+    <string name="menu">Menú</string>
+    <string name="close">Cerrar</string>
+    <string name="refresh">Actualizar</string>
+    <string name="refresh_rates">Actualizar tasas</string>
+    <string name="done">Entendido</string>
+    <string name="info">Información sobre el mercado informal de divisas</string>
+    <string name="loading">Cargando tasas...</string>
+    <string name="loading_meta">Consultando tasas...</string>
+    <string name="error_rates">No se pudieron obtener las tasas en este momento.</string>
+    <string name="offline_rates">No se pudieron actualizar las tasas. Se muestran las últimas cargadas.</string>
+    <string name="currency_header">Moneda</string>
+    <string name="rate_header">Tasa (CUP)</string>
+    <string name="splash_subtitle">Mercado informal de divisas en Cuba</string>
+    <string name="splash_source">Fuente: elTOQUE</string>
+    <string name="about">Acerca de</string>
+    <string name="help">Ayuda</string>
+    <string name="update_apk">Actualizar APK</string>
+    <string name="change_theme">Cambiar tema</string>
+    <string name="exit">Salir</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_blue">Azul</string>
+    <string name="cancel">Cancelar</string>
+    <string name="exit_confirm_title">Salir de Tasas elTOQUE</string>
+    <string name="exit_confirm_message">¿Deseas cerrar la aplicación?</string>
+    <string name="menu_refresh">Actualizar tasas</string>
+    <string name="menu_update">Actualizar APK</string>
+    <string name="menu_theme">Cambiar tema</string>
+    <string name="menu_about">Acerca de</string>
+    <string name="menu_help">Ayuda</string>
+    <string name="menu_close">Cerrar</string>
+    <string name="menu_exit">Salir</string>
+    <string name="menu_title">Menú</string>
+    <string name="theme_title">Cambiar tema</string>
+    <string name="about_title">Acerca de Tasas elTOQUE</string>
+    <string name="help_title">Ayuda</string>
+    <string name="info_title">Mercado informal de divisas en Cuba</string>
+    <string name="update_title">Actualizar APK</string>
+    <string name="update_checking">Buscando actualizaciones...</string>
+    <string name="update_none">Tienes la última versión (%1$s).</string>
+    <string name="update_error">No se pudo comprobar si hay actualizaciones. Revisa tu conexión a Internet.</string>
+    <string name="update_available_title">Nueva versión disponible</string>
+    <string name="update_available_message">Hay una nueva versión (%1$s) disponible. ¿Deseas descargarla?</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_no_url">No hay una dirección de descarga configurada todavía.</string>
+    <string name="update_open_github">Ver en GitHub</string>
+    <string name="update_downloading">Descargando Tasas elTOQUE %1$s...</string>
+    <string name="update_percent">%1$d %%</string>
+    <string name="update_download_error">No se pudo descargar la actualización. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="update_install_error">No se pudo abrir el instalador de Android. Permite la instalación de apps desconocidas para Tasas elTOQUE e inténtalo de nuevo.</string>
+    <string name="status_cached">Mostrando las últimas tasas guardadas. Pulsa Actualizar para reintentar.</string>
+    <string name="status_bundled">Sin conexión con la API. Mostrando tasas de referencia incluidas en la app.</string>
+    <string name="status_error">No se pudieron obtener las tasas de elTOQUE.</string>
+    <string name="meta_updated">Actualizado: %1$s</string>
+    <string name="meta_source">Fuente: %1$s</string>
+    <string name="source_cache">elTOQUE · caché</string>
+    <string name="source_bundled">elTOQUE · datos incluidos</string>
+    <string name="footer_note">Los valores son de referencia y provienen de la API oficial de elTOQUE. No son tasas oficiales del Banco Central de Cuba.</string>
+    <string name="version_label">Versión %1$s</string>
+    <string name="accept">Aceptar</string>
+    <string name="understood">Entendido</string>
+    <string name="auth_error">La API de elTOQUE rechazó la solicitud. Verifica el token configurado.</string>
+    <string name="network_error">No se pudo conectar con la API de elTOQUE. Revisa tu conexión a Internet.</string>
+    <string name="no_data">La API de elTOQUE no devolvió tasas.</string>
+    <string name="rate_value">%1$s CUP</string>
+    <string name="rates_ready">Tasas actualizadas correctamente.</string>
+
+    <!-- Nombres de las monedas (orden y textos del modal de elTOQUE) -->
+    <string name="currency_usd">Dólar estadounidense</string>
+    <string name="currency_eur">Euro</string>
+    <string name="currency_mlc">USD en saldo de cuenta bancaria</string>
+    <string name="currency_cad">Dólar canadiense</string>
+    <string name="currency_mxn">Peso mexicano</string>
+    <string name="currency_zelle">Zelle</string>
+    <string name="currency_cla">Clásica</string>
+    <string name="currency_usdt">Tether (TRC20)</string>
+    <string name="currency_btc">Bitcoin</string>
+    <string name="currency_bnb">BNB</string>
+    <string name="currency_trx">TRON</string>
+    <string name="currency_other">Otra moneda</string>
+
+    <string name="about_body">Tasas elTOQUE %1$s\n\nAplicación para consultar las tasas del mercado informal de divisas en Cuba publicadas por elTOQUE.\n\nLos datos se obtienen directamente de la API oficial de elTOQUE mediante el token incluido en la aplicación. No se usan servidores intermediarios ni enlaces de terceros.\n\nEsta aplicación no está afiliada a elTOQUE. Los valores son de referencia y pueden variar respecto al precio final de compraventa.\n\nDesarrollada por UnicornioSoftware.</string>
+    <string name="help_body">• Las tasas se muestran en CUP (peso cubano).\n\n• ▲ en rojo: la tasa subió respecto al día anterior.\n\n• ▼ en verde: la tasa bajó respecto al día anterior.\n\n• • en gris: no hubo cambios.\n\n• Desliza hacia abajo o pulsa Actualizar para consultar de nuevo la API de elTOQUE.\n\n• Si no hay conexión, la app muestra las últimas tasas guardadas y lo indica con un aviso.\n\n• Puedes cambiar entre los temas Oscuro, Claro y Azul desde el menú.</string>
+    <string name="info_body">Consulta aquí las tasas de cambio de las principales monedas que se intercambian en el mercado informal de divisas en Cuba. Estos valores se calculan en tiempo real y parten de ofertas de compra y venta que monitorea elTOQUE en grupos de redes sociales; sirven como una referencia clave para entender el valor real del dinero en la economía cubana.</string>
+
+    <!-- Iconos Font Awesome (códigos de la fuente incluida) -->
+    <string name="fa_trend" translatable="false">\ue529</string>
+    <string name="fa_close" translatable="false">\uf00d</string>
+    <string name="fa_help" translatable="false">\uf059</string>
+    <string name="fa_refresh" translatable="false">\uf021</string>
+    <string name="fa_check" translatable="false">\uf00c</string>
+    <string name="fa_info" translatable="false">\uf05a</string>
+    <string name="fa_image" translatable="false">\uf03e</string>
+    <string name="fa_warning" translatable="false">\uf071</string>
+    <string name="fa_spinner" translatable="false">\uf110</string>
+    <string name="fa_menu" translatable="false">\uf0c9</string>
+    <string name="fa_sun" translatable="false">\uf185</string>
+    <string name="fa_moon" translatable="false">\uf186</string>
+    <string name="fa_palette" translatable="false">\uf53f</string>
+    <string name="fa_download" translatable="false">\uf019</string>
+    <string name="fa_exit" translatable="false">\uf08b</string>
+    <string name="fa_chevron_right" translatable="false">\uf054</string>
+    <string name="fa_clock" translatable="false">\uf017</string>
+    <string name="fa_shield" translatable="false">\uf3ed</string>
+    <string name="fa_coins" translatable="false">\uf51e</string>
+    <string name="fa_link" translatable="false">\uf0c1</string>
+    <string name="fa_power" translatable="false">\uf011</string>
+</resources>

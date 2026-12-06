@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0D1A2E</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ================= Tema oscuro ================= -->
+    <color name="dark_screen_start">#03070E</color>
+    <color name="dark_screen_end">#07101F</color>
+    <color name="dark_card_start">#0D1524</color>
+    <color name="dark_card_end">#070B13</color>
+    <color name="dark_card_stroke">#4000D4FF</color>
+    <color name="dark_text_primary">#E9EEF7</color>
+    <color name="dark_text_secondary">#8FA3BD</color>
+    <color name="dark_text_muted">#64748B</color>
+    <color name="dark_accent">#00D4FF</color>
+    <color name="dark_accent_text">#7EE7FF</color>
+    <color name="dark_accent_soft">#1F00D4FF</color>
+    <color name="dark_accent_border">#5900D4FF</color>
+    <color name="dark_divider">#14FFFFFF</color>
+    <color name="dark_button_bg">#0DFFFFFF</color>
+    <color name="dark_button_stroke">#29FFFFFF</color>
+    <color name="dark_icon_button_bg">#0DFFFFFF</color>
+    <color name="dark_icon_button_stroke">#29FFFFFF</color>
+    <color name="dark_primary_button_bg">#2400D4FF</color>
+    <color name="dark_primary_button_stroke">#FF00D4FF</color>
+    <color name="dark_close_bg">#0AFFFFFF</color>
+    <color name="dark_close_stroke">#24FFFFFF</color>
+    <color name="dark_up">#F87171</color>
+    <color name="dark_down">#34D399</color>
+    <color name="dark_flat">#94A3B8</color>
+    <color name="dark_warning">#FF6B00</color>
+    <color name="dark_overlay">#CC03070E</color>
+    <color name="dark_ripple">#3300D4FF</color>
+
+    <!-- ================= Tema claro ================= -->
+    <color name="light_screen_start">#F2F6FC</color>
+    <color name="light_screen_end">#E6EEF8</color>
+    <color name="light_card_start">#FFFFFF</color>
+    <color name="light_card_end">#F8FAFD</color>
+    <color name="light_card_stroke">#3300A3CC</color>
+    <color name="light_text_primary">#0B1A2B</color>
+    <color name="light_text_secondary">#5B6B7F</color>
+    <color name="light_text_muted">#7A8797</color>
+    <color name="light_accent">#0077A8</color>
+    <color name="light_accent_text">#006A96</color>
+    <color name="light_accent_soft">#1F0077A8</color>
+    <color name="light_accent_border">#590077A8</color>
+    <color name="light_divider">#14000000</color>
+    <color name="light_button_bg">#0A000000</color>
+    <color name="light_button_stroke">#1F000000</color>
+    <color name="light_icon_button_bg">#0A000000</color>
+    <color name="light_icon_button_stroke">#1F000000</color>
+    <color name="light_primary_button_bg">#1F0077A8</color>
+    <color name="light_primary_button_stroke">#FF0077A8</color>
+    <color name="light_close_bg">#0A000000</color>
+    <color name="light_close_stroke">#1F000000</color>
+    <color name="light_up">#DC2626</color>
+    <color name="light_down">#059669</color>
+    <color name="light_flat">#64748B</color>
+    <color name="light_warning">#D97706</color>
+    <color name="light_overlay">#CC0B1A2B</color>
+    <color name="light_ripple">#1F0077A8</color>
+
+    <!-- ================= Tema azul ================= -->
+    <color name="blue_screen_start">#061428</color>
+    <color name="blue_screen_end">#0A2240</color>
+    <color name="blue_card_start">#0B2A4A</color>
+    <color name="blue_card_end">#071C33</color>
+    <color name="blue_card_stroke">#4000B4FF</color>
+    <color name="blue_text_primary">#EAF4FF</color>
+    <color name="blue_text_secondary">#8FB3D9</color>
+    <color name="blue_text_muted">#6B8BAE</color>
+    <color name="blue_accent">#38BDF8</color>
+    <color name="blue_accent_text">#7DD3FC</color>
+    <color name="blue_accent_soft">#1F38BDF8</color>
+    <color name="blue_accent_border">#5938BDF8</color>
+    <color name="blue_divider">#14FFFFFF</color>
+    <color name="blue_button_bg">#0DFFFFFF</color>
+    <color name="blue_button_stroke">#29FFFFFF</color>
+    <color name="blue_icon_button_bg">#0DFFFFFF</color>
+    <color name="blue_icon_button_stroke">#29FFFFFF</color>
+    <color name="blue_primary_button_bg">#2438BDF8</color>
+    <color name="blue_primary_button_stroke">#FF38BDF8</color>
+    <color name="blue_close_bg">#0AFFFFFF</color>
+    <color name="blue_close_stroke">#24FFFFFF</color>
+    <color name="blue_up">#FB7185</color>
+    <color name="blue_down">#34D399</color>
+    <color name="blue_flat">#94A3B8</color>
+    <color name="blue_warning">#FB923C</color>
+    <color name="blue_overlay">#CC061428</color>
+    <color name="blue_ripple">#3338BDF8</color>
+</resources>

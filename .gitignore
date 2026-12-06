@@ -1,0 +1,26 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.iml
+.idea/
+local.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Distribución local
+dist/
+
+# Claves. La keystore de depuración se conserva porque las releases de GitHub
+# se firman con ella para que las actualizaciones sean instalables encima.
+*.jks
+*.keystore
+!app/debug.keystore
+
+# Logs
+*.log
