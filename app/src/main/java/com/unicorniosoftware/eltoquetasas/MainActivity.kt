@@ -11,6 +11,7 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
+import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -190,6 +191,66 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showDateDialog() {
+        val input = EditText(this).apply {
+            hint = getString(R.string.date_dialog_hint)
+            setSingleLine(true)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT
+        }
+        val container = android.widget.FrameLayout(this).apply {
+            val padding = dp(20)
+            setPadding(padding, dp(8), padding, 0)
+            addView(input)
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.date_dialog_title)
+            .setView(container)
+            .setPositiveButton(R.string.accept) { _, _ ->
+                val day = input.text.toString().trim()
+                if (day.isBlank()) {
+                    Toast.makeText(this, R.string.date_dialog_empty, Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                if (!day.matches(Regex("\\d{4}-\\d{2}-\\d{2}"))) {
+                    Toast.makeText(this, R.string.date_dialog_invalid, Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
+                loadRatesDay(day)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun loadRatesDay(day: String) {
+        if (loading) return
+        loading = true
+        showLoadingDialog()
+        meta.setText(R.string.loading_meta)
+
+        lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
+            val result = repository.refreshDay(day)
+            loading = false
+
+            val remaining = MIN_LOADING_MS - (SystemClock.elapsedRealtime() - startedAt)
+            if (remaining > 0) delay(remaining)
+            dismissLoadingDialog()
+
+            result.onSuccess { fresh ->
+                showSnapshot(fresh)
+            }.onFailure { error ->
+                val message = when {
+                    error is ElToqueClient.ElToqueException && error.statusCode == 401 ->
+                        getString(R.string.auth_error)
+                    error is java.io.IOException -> getString(R.string.network_error)
+                    else -> getString(R.string.offline_rates)
+                }
+                Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private fun showLoadingDialog() {
         if (loadingDialog?.isShowing == true) return
 
@@ -324,6 +385,9 @@ class MainActivity : AppCompatActivity() {
         val entries = listOf(
             MenuEntry(R.string.menu_refresh, R.string.fa_refresh) {
                 loadRates(fromSwipe = false)
+            },
+            MenuEntry(R.string.menu_date, R.string.fa_clock) {
+                showDateDialog()
             },
             MenuEntry(R.string.menu_update, R.string.fa_download) {
                 checkForUpdates()

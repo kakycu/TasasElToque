@@ -35,6 +35,7 @@
     <string name="exit_confirm_title">Salir de Tasas elTOQUE</string>
     <string name="exit_confirm_message">¿Deseas cerrar la aplicación?</string>
     <string name="menu_refresh">Actualizar tasas</string>
+    <string name="menu_date">Consultar por fecha</string>
     <string name="menu_update">Actualizar APK</string>
     <string name="menu_theme">Cambiar tema</string>
     <string name="menu_about">Acerca de</string>
@@ -44,6 +45,10 @@
     <string name="menu_title">Menú</string>
     <string name="theme_title">Cambiar tema</string>
     <string name="about_title">Acerca de Tasas elTOQUE</string>
+    <string name="date_dialog_title">Consultar tasas por fecha</string>
+    <string name="date_dialog_hint">YYYY-MM-DD</string>
+    <string name="date_dialog_invalid">Fecha inválida. Usa el formato YYYY-MM-DD.</string>
+    <string name="date_dialog_empty">Ingresa una fecha.</string>
     <string name="help_title">Ayuda</string>
     <string name="info_title">Mercado informal de divisas en Cuba</string>
     <string name="update_title">Actualizar APK</string>
