@@ -39,11 +39,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var scroll: NestedScrollView
     private lateinit var menuBtn: TextView
     private lateinit var infoBtn: TextView
-    private lateinit var refreshTop: TextView
+    private lateinit var refreshTop: View
     private lateinit var checkTop: TextView
     private lateinit var refreshBtn: View
-    private lateinit var doneBtn: View
-    private lateinit var closeBtn: TextView
     private lateinit var meta: TextView
     private lateinit var sourceName: TextView
     private lateinit var ratesContainer: LinearLayout
@@ -94,8 +92,6 @@ class MainActivity : AppCompatActivity() {
         refreshTop = findViewById(R.id.refreshTop)
         checkTop = findViewById(R.id.checkTop)
         refreshBtn = findViewById(R.id.refreshBtn)
-        doneBtn = findViewById(R.id.doneBtn)
-        closeBtn = findViewById(R.id.closeBtn)
         meta = findViewById(R.id.meta)
         sourceName = findViewById(R.id.sourceName)
         ratesContainer = findViewById(R.id.ratesContainer)
@@ -147,8 +143,6 @@ class MainActivity : AppCompatActivity() {
         refreshTop.setOnClickListener { loadRates(fromSwipe = false) }
         refreshBtn.setOnClickListener { loadRates(fromSwipe = false) }
         checkTop.setOnClickListener { moveTaskToBack(true) }
-        doneBtn.setOnClickListener { moveTaskToBack(true) }
-        closeBtn.setOnClickListener { moveTaskToBack(true) }
     }
 
     private fun loadRates(fromSwipe: Boolean, showLoader: Boolean = true) {

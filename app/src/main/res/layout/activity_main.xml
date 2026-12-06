@@ -213,20 +213,37 @@
                                 android:textColor="?attr/textSecondary"
                                 android:textSize="11sp" />
 
-                            <TextView
+                            <LinearLayout
                                 android:id="@+id/refreshTop"
-                                android:layout_width="36dp"
+                                android:layout_width="wrap_content"
                                 android:layout_height="36dp"
                                 android:background="?attr/iconButtonBackground"
                                 android:clickable="true"
                                 android:contentDescription="@string/refresh_rates"
                                 android:focusable="true"
-                                android:fontFamily="@font/fa_solid"
                                 android:foreground="?attr/selectableItemBackground"
-                                android:gravity="center"
-                                android:text="@string/fa_refresh"
-                                android:textColor="?attr/textPrimary"
-                                android:textSize="14sp" />
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/fa_solid"
+                                    android:text="@string/fa_refresh"
+                                    android:textColor="?attr/textPrimary"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:text="@string/refresh"
+                                    android:textColor="?attr/textPrimary"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
 
                             <TextView
                                 android:id="@+id/checkTop"
@@ -365,58 +382,9 @@
                                     android:textStyle="bold" />
                             </LinearLayout>
 
-                            <LinearLayout
-                                android:id="@+id/doneBtn"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="8dp"
-                                android:background="@drawable/bg_btn_primary"
-                                android:clickable="true"
-                                android:focusable="true"
-                                android:foreground="?attr/selectableItemBackground"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal"
-                                android:paddingStart="14dp"
-                                android:paddingTop="9dp"
-                                android:paddingEnd="14dp"
-                                android:paddingBottom="9dp">
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:fontFamily="@font/fa_solid"
-                                    android:text="@string/fa_check"
-                                    android:textColor="?attr/accentText"
-                                    android:textSize="12sp" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_marginStart="6dp"
-                                    android:text="@string/done"
-                                    android:textColor="?attr/accentText"
-                                    android:textSize="12sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/closeBtn"
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:layout_gravity="top|end"
-                        android:layout_margin="10dp"
-                        android:background="?attr/closeButtonBackground"
-                        android:clickable="true"
-                        android:contentDescription="@string/close"
-                        android:focusable="true"
-                        android:fontFamily="@font/fa_solid"
-                        android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center"
-                        android:text="@string/fa_close"
-                        android:textColor="?attr/textSecondary"
-                        android:textSize="13sp" />
                 </FrameLayout>
 
                 <TextView
