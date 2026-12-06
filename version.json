@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "url": "https://github.com/kakycu/TasasElToque/releases/latest/download/TasasElToque.apk",
   "page": "https://github.com/kakycu/TasasElToque/releases/latest",
-  "notes": "Corrige CI, incluye las 11 monedas offline y respaldo de scraping."
+  "notes": "Nuevo icono de la aplicación."
 }
