@@ -64,6 +64,13 @@ object ElToqueClient {
         return request("$BASE_URL?date_from=$from&date_to=$to")
     }
 
+    fun fetchHour(day: String, hour: Int): JSONObject {
+        val hh = String.format(java.util.Locale.US, "%02d", hour)
+        val from = URLEncoder.encode("$day $hh:00:00", "UTF-8")
+        val to = URLEncoder.encode("$day $hh:59:59", "UTF-8")
+        return request("$BASE_URL?date_from=$from&date_to=$to")
+    }
+
     private fun request(url: String): JSONObject {
         if (TOKEN.isBlank()) {
             throw ElToqueException("No hay credencial de elTOQUE configurada", 401)

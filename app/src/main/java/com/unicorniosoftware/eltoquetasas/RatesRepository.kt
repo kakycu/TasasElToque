@@ -117,6 +117,25 @@ class RatesRepository(private val context: Context) {
         }
     }
 
+    suspend fun refreshHour(day: String, hour: Int): Result<RatesSnapshot> = withContext(Dispatchers.IO) {
+        runCatching {
+            val json = fetchWithRetry("tasas del $day $hour:00") { ElToqueClient.fetchHour(day, hour) }
+            val values = parseValues(json.optJSONObject("tasas"))
+            if (values.isEmpty()) throw ElToqueClient.ElToqueException("elTOQUE no devolvió tasas")
+            RatesSnapshot(
+                date = json.optString("date").ifBlank { day },
+                hour = json.optInt("hour", hour),
+                minute = json.optInt("minutes", 0),
+                values = values,
+                changes = emptyMap(),
+                fetchedAt = System.currentTimeMillis(),
+                source = RateSource.ONLINE
+            )
+        }.onFailure {
+            Log.e(TAG, "No se pudieron obtener las tasas del $day $hour: ${it.message}", it)
+        }
+    }
+
     /**
      * Reintenta una consulta de red una sola vez. Los cortes de TLS de algunas
      * redes móviles/WiFi son intermitentes, así que un segundo intento suele

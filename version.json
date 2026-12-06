@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "url": "https://github.com/kakycu/TasasElToque/releases/latest/download/TasasElToque.apk",
   "page": "https://github.com/kakycu/TasasElToque/releases/latest",
-  "notes": "Opción para consultar tasas por fecha."
+  "notes": "Consulta de tasas por fecha y hora."
 }

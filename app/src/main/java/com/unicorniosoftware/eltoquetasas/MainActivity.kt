@@ -192,22 +192,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showDateDialog() {
-        val input = EditText(this).apply {
+        val dateInput = EditText(this).apply {
             hint = getString(R.string.date_dialog_hint)
             setSingleLine(true)
             inputType = android.text.InputType.TYPE_CLASS_TEXT
         }
-        val container = android.widget.FrameLayout(this).apply {
+        val hourInput = EditText(this).apply {
+            hint = "Hora (0-23, opcional)"
+            setSingleLine(true)
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        }
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             val padding = dp(20)
             setPadding(padding, dp(8), padding, 0)
-            addView(input)
+            addView(dateInput)
+            addView(hourInput)
         }
 
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.date_dialog_title)
             .setView(container)
             .setPositiveButton(R.string.accept) { _, _ ->
-                val day = input.text.toString().trim()
+                val day = dateInput.text.toString().trim()
                 if (day.isBlank()) {
                     Toast.makeText(this, R.string.date_dialog_empty, Toast.LENGTH_LONG).show()
                     return@setPositiveButton
@@ -216,10 +223,49 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(this, R.string.date_dialog_invalid, Toast.LENGTH_LONG).show()
                     return@setPositiveButton
                 }
-                loadRatesDay(day)
+                val hourText = hourInput.text.toString().trim()
+                if (hourText.isBlank()) {
+                    loadRatesDay(day)
+                } else {
+                    val hour = hourText.toIntOrNull()
+                    if (hour == null || hour !in 0..23) {
+                        Toast.makeText(this, "Hora inválida (0-23).", Toast.LENGTH_LONG).show()
+                        return@setPositiveButton
+                    }
+                    loadRatesHour(day, hour)
+                }
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
+    }
+
+    private fun loadRatesHour(day: String, hour: Int) {
+        if (loading) return
+        loading = true
+        showLoadingDialog()
+        meta.setText(R.string.loading_meta)
+
+        lifecycleScope.launch {
+            val startedAt = SystemClock.elapsedRealtime()
+            val result = repository.refreshHour(day, hour)
+            loading = false
+
+            val remaining = MIN_LOADING_MS - (SystemClock.elapsedRealtime() - startedAt)
+            if (remaining > 0) delay(remaining)
+            dismissLoadingDialog()
+
+            result.onSuccess { fresh ->
+                showSnapshot(fresh)
+            }.onFailure { error ->
+                val message = when {
+                    error is ElToqueClient.ElToqueException && error.statusCode == 401 ->
+                        getString(R.string.auth_error)
+                    error is java.io.IOException -> getString(R.string.network_error)
+                    else -> getString(R.string.offline_rates)
+                }
+                Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun loadRatesDay(day: String) {
